@@ -1,6 +1,10 @@
 import requests
+from dotenv import load_dotenv
+import os
 
-API_KEY = 'WAF1ueTzlJqGMi1tSvjW2lFPX5v22Zu0YovxSVAz'
+load_dotenv()
+
+API_KEY = os.getenv("API_KEY")
 
 def fetch_data(animal_name):
     """

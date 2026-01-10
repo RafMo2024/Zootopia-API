@@ -59,15 +59,19 @@ def main():
     """
     Main function to generate the HTML file from JSON data.
     """
-    # 1. Load animal data
-    animals_data = fetch_data('Fox')
+    # Load animal data
+    animal_name = input("Enter a name of an animal: ")
+    animal_name = animal_name.strip()
 
-    # 2. Generate HTML string for all animals
+    print(f"Fetching data for '{animal_name}' from the API...")
+    animals_data = fetch_data(animal_name)
+
+    # Generate HTML string for all animals
     output = ""
     for animal in animals_data:
         output += serialize_animal(animal)
 
-    # 3. Read the HTML template
+    # Read the HTML template
     try:
         with open('animals_template.html', 'r', encoding="utf-8") as file:
             template_content = file.read()
@@ -75,11 +79,11 @@ def main():
         print("Error: The file 'animals_template.html' was not found.")
         return
 
-    # 4. Replace the placeholder
+    # Replace the placeholder
     # Using __REPLACE_ANIMALS_INFO__ to ensure underscores are removed
     new_html_content = template_content.replace('__REPLACE_ANIMALS_INFO__', output)
 
-    # 5. Write the new HTML file
+    # Write the new HTML file
     with open('animals.html', 'w', encoding="utf-8") as file:
         file.write(new_html_content)
         

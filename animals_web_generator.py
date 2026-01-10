@@ -66,10 +66,13 @@ def main():
     print(f"Fetching data for '{animal_name}' from the API...")
     animals_data = fetch_data(animal_name)
 
-    # Generate HTML string for all animals
-    output = ""
-    for animal in animals_data:
-        output += serialize_animal(animal)
+    if not animals_data:
+        print("No animals found!")
+        output = f'<h2>The animal "{animal_name}" does not exist.</h2>'
+    else:
+        output = ""
+        for animal in animals_data:
+            output += serialize_animal(animal)
 
     # Read the HTML template
     try:
@@ -87,7 +90,7 @@ def main():
     with open('animals.html', 'w', encoding="utf-8") as file:
         file.write(new_html_content)
         
-    print("Successfully generated animals.html.")
+    print(f"Successfully generated animals.html for '{animal_name}'.")
 
 if __name__ == "__main__":
     main()

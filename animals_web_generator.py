@@ -1,6 +1,4 @@
-import requests
-
-API_KEY = "WAF1ueTzlJqGMi1tSvjW2lFPX5v22Zu0YovxSVAz"
+import data_fetcher
 
 def serialize_animal(animal):
     """
@@ -38,23 +36,6 @@ def serialize_animal(animal):
     return output
 
 
-def fetch_data(animal_name):
-
-    """
-    Fetches data for a specific animal from the API Ninja.
-    """
-    api_url = 'https://api.api-ninjas.com/v1/animals?name={}'.format(animal_name)
-    
-    # Send request to the API
-    response = requests.get(api_url, headers={'X-Api-Key': API_KEY})
-    
-    if response.status_code == requests.codes.ok:
-        # Return JSON response directly (it's a list of animals)
-        return response.json()
-    else:
-        print(f"Error fetching data: {response.status_code}")
-        return []
-
 def main():
     """
     Main function to generate the HTML file from JSON data.
@@ -64,8 +45,11 @@ def main():
     animal_name = animal_name.strip()
 
     print(f"Fetching data for '{animal_name}' from the API...")
-    animals_data = fetch_data(animal_name)
 
+    # Fetch data using the data_fetcher module
+    animals_data = data_fetcher.fetch_data(animal_name)
+
+    # Generate HTML string
     if not animals_data:
         print("No animals found!")
         output = f'<h2>The animal "{animal_name}" does not exist.</h2>'

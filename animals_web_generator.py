@@ -1,9 +1,6 @@
-import json
+import requests
 
-def load_data(file_path):
-    """Loads a JSON file."""
-    with open(file_path, "r", encoding="utf-8") as handle:
-        return json.load(handle)
+API_KEY = "WAF1ueTzlJqGMi1tSvjW2lFPX5v22Zu0YovxSVAz"
 
 def serialize_animal(animal):
     """
@@ -12,11 +9,11 @@ def serialize_animal(animal):
     output = ''
     output += '<li class="cards__item">\n'
 
-    # 1. Animal Name
+    # Animal Name
     name = animal.get("name", "Unknown Animal")
     output += f'  <div class="card__title">{name}</div>\n'
 
-    # 2. Animal Details
+    # Animal Details
     output += '  <p class="card__text">\n'
 
     # Load characteristics and location
@@ -40,12 +37,30 @@ def serialize_animal(animal):
     
     return output
 
+
+def fetch_data(animal_name):
+
+    """
+    Fetches data for a specific animal from the API Ninja.
+    """
+    api_url = 'https://api.api-ninjas.com/v1/animals?name={}'.format(animal_name)
+    
+    # Send request to the API
+    response = requests.get(api_url, headers={'X-Api-Key': API_KEY})
+    
+    if response.status_code == requests.codes.ok:
+        # Return JSON response directly (it's a list of animals)
+        return response.json()
+    else:
+        print(f"Error fetching data: {response.status_code}")
+        return []
+
 def main():
     """
     Main function to generate the HTML file from JSON data.
     """
     # 1. Load animal data
-    animals_data = load_data('animals_data.json')
+    animals_data = fetch_data('Fox')
 
     # 2. Generate HTML string for all animals
     output = ""
